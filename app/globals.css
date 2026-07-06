@@ -1,26 +1,313 @@
-@import "tailwindcss";
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#02040a;color:#f8fafc;font-family:Arial,Helvetica,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+.app{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:280px 1fr 360px;
+  background:
+    radial-gradient(circle at 45% -10%,#18213f 0,#02040a 48%),
+    linear-gradient(135deg,#02040a,#070b14);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.sidebar{
+  padding:24px 18px;
+  background:#05070d;
+  border-right:1px solid #172033;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.brand b{
+  font-size:58px;
+  color:#f5c84b;
+  line-height:.75;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.brand span{
+  margin-left:6px;
+  color:#ff3158;
+  font-size:22px;
+  font-weight:1000;
+}
+
+.brand small{
+  display:block;
+  margin-top:6px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:#f8fafc;
+  font-size:11px;
+}
+
+nav{
+  display:grid;
+  gap:8px;
+  margin:34px 0;
+}
+
+nav a{
+  padding:13px 14px;
+  border-radius:14px;
+  color:#9ca3af;
+}
+
+nav .active{
+  color:#f5c84b;
+  background:linear-gradient(90deg,#573808,#151008);
+}
+
+.create,
+.hero button,
+.aiCard button,
+.eventCard button,
+.panel button{
+  border:0;
+  border-radius:14px;
+  padding:14px 16px;
+  background:linear-gradient(135deg,#f7d36b,#a86f05);
+  color:#05070d;
+  font-weight:1000;
+}
+
+.create{width:100%}
+
+.main{
+  padding:24px 28px 40px;
+  overflow:hidden;
+}
+
+.topbar{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:18px;
+  align-items:center;
+}
+
+.topbar input{
+  width:100%;
+  padding:16px 18px;
+  border-radius:16px;
+  border:1px solid #26324a;
+  background:#0b1020;
+  color:white;
+}
+
+.user{text-align:right}
+.user span{display:block;color:#f5c84b;font-size:12px}
+
+.hero{
+  margin:28px 0;
+  padding:34px;
+  border-radius:30px;
+  border:1px solid #26324a;
+  background:
+    radial-gradient(circle at top left,#7c3aed55,transparent 30%),
+    linear-gradient(135deg,#111827,#05070d);
+  display:grid;
+  grid-template-columns:1fr 360px;
+  gap:24px;
+  box-shadow:0 30px 90px #0009;
+}
+
+.eyebrow{
+  color:#cbd5e1;
+  font-weight:1000;
+  letter-spacing:.28em;
+}
+
+h1{
+  font-size:clamp(52px,6vw,92px);
+  line-height:.88;
+  margin:12px 0;
+  letter-spacing:-.07em;
+}
+
+.lede{
+  max-width:900px;
+  color:#cbd5e1;
+  font-size:20px;
+}
+
+.actions{
+  display:flex;
+  gap:12px;
+  margin-top:24px;
+}
+
+.secondary{
+  background:#0f172a!important;
+  color:#f8fafc!important;
+  border:1px solid #334155!important;
+}
+
+.aiCard,.panel{
+  border:1px solid #26324a;
+  border-radius:24px;
+  background:#080b13;
+  padding:22px;
+}
+
+.aiCard b,.panel h2{color:#f5c84b}
+
+.sectionTitle{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:28px;
+}
+
+.sectionTitle h2{margin:0}
+.sectionTitle a{color:#c084fc}
+
+.liveGrid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:14px;
+  margin-top:14px;
+}
+
+.eventCard{
+  min-height:260px;
+  position:relative;
+  overflow:hidden;
+  padding:18px;
+  border-radius:20px;
+  border:1px solid #26324a;
+  background:linear-gradient(180deg,#111827,#05070d);
+  box-shadow:0 22px 50px #0008;
+}
+
+.eventCard:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 80% 0,#ffffff24,transparent 34%);
+  pointer-events:none;
+}
+
+.eventCard span{
+  display:inline-block;
+  background:#ef233c;
+  border-radius:8px;
+  padding:7px 10px;
+  font-size:12px;
+  font-weight:1000;
+}
+
+.eventCard small{
+  display:block;
+  margin-top:14px;
+  color:#f5c84b;
+  text-transform:uppercase;
+  font-weight:900;
+}
+
+.eventCard h3{font-size:21px}
+.eventCard strong{
+  display:block;
+  font-size:42px;
+  margin:16px 0;
+}
+.eventCard p{color:#36d35f;font-weight:900}
+.eventCard button{
+  width:100%;
+  margin-top:12px;
+  background:#0f172a;
+  color:white;
+  border:1px solid #334155;
+}
+
+.global{background:linear-gradient(180deg,#33172c,#07101b)}
+.blue{background:linear-gradient(180deg,#08213c,#07101b)}
+.orange{background:linear-gradient(180deg,#341b10,#07101b)}
+.western{background:linear-gradient(180deg,#301c0a,#07101b)}
+.red{background:linear-gradient(180deg,#2a0b0b,#07101b)}
+
+.upcoming,.experienceGrid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
+  margin-top:14px;
+}
+
+.upcoming article,.experienceGrid article{
+  min-height:115px;
+  border:1px solid #26324a;
+  border-radius:16px;
+  background:#0b1020;
+  padding:16px;
+}
+
+.upcoming small{color:#cbd5e1}
+.upcoming b{display:block;margin:10px 0}
+.upcoming p,.experienceGrid p{color:#9ca3af}
+
+.experienceGrid article{
+  min-height:145px;
+  background:linear-gradient(135deg,#332108,#111827);
+}
+
+.experienceGrid h3{font-size:22px}
+.experienceGrid span{
+  display:inline-block;
+  margin-top:16px;
+  padding:6px 10px;
+  border-radius:8px;
+  background:#0f7a22;
+  color:white;
+  font-size:12px;
+  font-weight:900;
+}
+
+.rightPanel{
+  padding:24px 18px;
+  border-left:1px solid #172033;
+  background:#05070d;
+  display:grid;
+  gap:18px;
+  align-content:start;
+}
+
+.panel p{
+  padding:13px 0;
+  border-top:1px solid #1f2937;
+  color:#cbd5e1;
+}
+
+.panel button{
+  width:100%;
+  background:#35115e;
+  color:white;
+  border:1px solid #7c3aed;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.stats div{
+  text-align:center;
+  border-radius:14px;
+  background:#0b1020;
+  border:1px solid #26324a;
+  padding:16px;
+}
+
+.stats b{
+  display:block;
+  font-size:34px;
+}
+
+.stats span{
+  color:#9ca3af;
+  font-size:12px;
+}
+
+@media(max-width:1200px){
+  .app{grid-template-columns:1fr}
+  .sidebar,.rightPanel{display:none}
+  .hero,.liveGrid,.upcoming,.experienceGrid{grid-template-columns:1fr}
 }

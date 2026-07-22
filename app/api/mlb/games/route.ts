@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { getMlbProvider } from "@/lib/mlb/providers";
+import { providerUnavailableResponse } from "../provider-error";
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -15,14 +16,22 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  const provider = getMlbProvider();
-  const games = await provider.listGames({ date });
+  try {
+    const provider = getMlbProvider();
+    const games = await provider.listGames({ date });
 
-  return Response.json(
-    {
-      data: games,
-      meta: { provider: provider.name, date, generatedAt: new Date().toISOString() },
-    },
-    { headers: { "Cache-Control": "no-store" } },
-  );
+    return Response.json(
+      {
+        data: games,
+        meta: {
+          provider: provider.name,
+          date,
+          generatedAt: new Date().toISOString(),
+        },
+      },
+      { headers: { "Cache-Control": "no-store" } },
+    );
+  } catch (error) {
+    return providerUnavailableResponse(error);
+  }
 }

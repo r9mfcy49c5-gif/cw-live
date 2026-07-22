@@ -32,7 +32,7 @@ function toBaseballCard(state: LiveGameState): LiveCard {
     time: inningLabel(state),
     status: state.game.state === "live" ? "LIVE" : state.game.stateLabel.toUpperCase(),
     accent: "blue",
-    href: "/rooms/mlb-demo",
+    href: `/rooms/mlb/${encodeURIComponent(state.game.id)}`,
   };
 }
 

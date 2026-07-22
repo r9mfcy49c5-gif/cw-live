@@ -23,9 +23,17 @@ The default `MLB_PROVIDER=replay` source is deterministic and needs no external
 account. Copy `.env.example` to `.env.local` when you are ready to add local
 configuration.
 
-Open [`/rooms/mlb-demo`](http://localhost:3000/rooms/mlb-demo) to run the
-interactive 45-second game-room replay with score, count, bases, matchup, and
-incremental play events.
+Open
+[`/rooms/mlb/cw-mlb-20260722-bos-nyy`](http://localhost:3000/rooms/mlb/cw-mlb-20260722-bos-nyy)
+to run the interactive 45-second game-room replay. Every game uses the same
+shareable `/rooms/mlb/:gameId` route and displays its score, inning, outs,
+baserunners, matchup, feed state, and recent plays without hard-coded game data.
+The legacy `/rooms/mlb-demo` URL redirects to this room.
+
+Live-provider rooms poll the server adapter automatically. Scheduled, delayed,
+stale, final, loading, and error states each remain understandable on desktop
+and mobile, while replay rooms include deterministic playback controls for
+end-to-end demos.
 
 ## MLB data contract
 

@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { getMlbProvider } from "@/lib/mlb/providers";
+import { providerUnavailableResponse } from "../../../provider-error";
 
 export async function GET(
   request: NextRequest,
@@ -38,32 +39,36 @@ export async function GET(
     );
   }
 
-  const provider = getMlbProvider();
-  const game = await provider.getGame(gameId);
+  try {
+    const provider = getMlbProvider();
+    const game = await provider.getGame(gameId);
 
-  if (!game) {
+    if (!game) {
+      return Response.json(
+        { error: { code: "game_not_found", message: "Game not found." } },
+        { status: 404 },
+      );
+    }
+
+    const events = await provider.getEvents(gameId, {
+      afterSequence,
+      atSeconds,
+    });
+
     return Response.json(
-      { error: { code: "game_not_found", message: "Game not found." } },
-      { status: 404 },
-    );
-  }
-
-  const events = await provider.getEvents(gameId, {
-    afterSequence,
-    atSeconds,
-  });
-
-  return Response.json(
-    {
-      data: events,
-      meta: {
-        provider: provider.name,
-        gameId,
-        afterSequence,
-        atSeconds,
-        generatedAt: new Date().toISOString(),
+      {
+        data: events,
+        meta: {
+          provider: provider.name,
+          gameId,
+          afterSequence,
+          atSeconds,
+          generatedAt: new Date().toISOString(),
+        },
       },
-    },
-    { headers: { "Cache-Control": "no-store" } },
-  );
+      { headers: { "Cache-Control": "no-store" } },
+    );
+  } catch (error) {
+    return providerUnavailableResponse(error);
+  }
 }

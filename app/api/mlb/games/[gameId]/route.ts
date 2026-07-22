@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { getMlbProvider } from "@/lib/mlb/providers";
+import { providerUnavailableResponse } from "../../provider-error";
 
 export async function GET(
   request: NextRequest,
@@ -24,21 +25,25 @@ export async function GET(
     );
   }
 
-  const provider = getMlbProvider();
-  const game = await provider.getGame(gameId, { atSeconds });
+  try {
+    const provider = getMlbProvider();
+    const game = await provider.getGame(gameId, { atSeconds });
 
-  if (!game) {
+    if (!game) {
+      return Response.json(
+        { error: { code: "game_not_found", message: "Game not found." } },
+        { status: 404 },
+      );
+    }
+
     return Response.json(
-      { error: { code: "game_not_found", message: "Game not found." } },
-      { status: 404 },
+      {
+        data: game,
+        meta: { provider: provider.name, generatedAt: new Date().toISOString() },
+      },
+      { headers: { "Cache-Control": "no-store" } },
     );
+  } catch (error) {
+    return providerUnavailableResponse(error);
   }
-
-  return Response.json(
-    {
-      data: game,
-      meta: { provider: provider.name, generatedAt: new Date().toISOString() },
-    },
-    { headers: { "Cache-Control": "no-store" } },
-  );
 }

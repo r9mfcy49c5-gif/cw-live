@@ -33,15 +33,33 @@ The UI consumes only CW Live models from `lib/mlb/types.ts`. Provider adapters
 implement `MlbProvider` from `lib/mlb/provider.ts`; vendor-specific fields and
 credentials stay on the server.
 
-Available replay endpoints:
+Available MLB endpoints:
 
 - `GET /api/mlb/games?date=2026-07-22`
 - `GET /api/mlb/games/:gameId?at=15`
 - `GET /api/mlb/games/:gameId/events?after=58&at=45`
 
-The `at` query selects a deterministic replay frame in seconds. The `after`
-query returns events after a known sequence number and `at` prevents future replay
-events from appearing early.
+The `at` query selects a deterministic replay frame in seconds and is ignored by
+live providers. The `after` query returns events after a known sequence number;
+with replay, `at` also prevents future events from appearing early.
+
+### SportsDataIO live provider
+
+The optional SportsDataIO adapter uses the Games by Date and Play-by-Play feeds,
+normalizes their payloads into the same CW Live contract, and keeps the API key
+in server-only requests. It includes bounded retries for transient failures, a
+short in-memory cache, and a marked-stale fallback for recent snapshots.
+
+After obtaining your own SportsDataIO key, set these values in `.env.local`:
+
+```bash
+MLB_PROVIDER=sportsdataio
+SPORTSDATAIO_API_KEY=your-server-side-key
+```
+
+Never prefix the key with `NEXT_PUBLIC_` or commit `.env.local`. Without a key,
+keep `MLB_PROVIDER=replay`; the application remains fully usable with the
+deterministic fixture feed.
 
 Run the provider and route contract tests with:
 

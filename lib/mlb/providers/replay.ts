@@ -1,5 +1,6 @@
 import { replayFixtures } from "../fixtures";
 import type {
+  GetEventsOptions,
   GetGameOptions,
   ListGamesOptions,
   MlbProvider,
@@ -118,11 +119,30 @@ export class ReplayMlbProvider implements MlbProvider {
     return copy(selected.state) satisfies LiveGameState;
   }
 
-  async getEvents(gameId: string, afterSequence = 0): Promise<GameEvent[]> {
+  async getEvents(
+    gameId: string,
+    options: GetEventsOptions = {},
+  ): Promise<GameEvent[]> {
     const fixture = this.fixturesById.get(gameId);
     if (!fixture) return [];
+
+    const afterSequence = options.afterSequence ?? 0;
+    const cursor = Math.max(0, options.atSeconds ?? Number.POSITIVE_INFINITY);
+    let visibleThroughSequence = 0;
+    for (const frame of fixture.frames) {
+      if (frame.atSeconds > cursor) break;
+      visibleThroughSequence = Math.max(
+        visibleThroughSequence,
+        frame.state.lastEvent?.sequence ?? 0,
+      );
+    }
+
     return copy(
-      fixture.events.filter((event) => event.sequence > afterSequence),
+      fixture.events.filter(
+        (event) =>
+          event.sequence > afterSequence &&
+          event.sequence <= visibleThroughSequence,
+      ),
     );
   }
 }

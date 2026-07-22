@@ -7,7 +7,9 @@ export async function GET(
 ) {
   const { gameId } = await params;
   const rawSequence = request.nextUrl.searchParams.get("after");
+  const rawCursor = request.nextUrl.searchParams.get("at");
   const afterSequence = rawSequence === null ? 0 : Number(rawSequence);
+  const atSeconds = rawCursor === null ? undefined : Number(rawCursor);
 
   if (!Number.isInteger(afterSequence) || afterSequence < 0) {
     return Response.json(
@@ -15,6 +17,21 @@ export async function GET(
         error: {
           code: "invalid_event_cursor",
           message: "after must be a non-negative integer.",
+        },
+      },
+      { status: 400 },
+    );
+  }
+
+  if (
+    atSeconds !== undefined &&
+    (!Number.isFinite(atSeconds) || atSeconds < 0)
+  ) {
+    return Response.json(
+      {
+        error: {
+          code: "invalid_replay_cursor",
+          message: "at must be a non-negative number of seconds.",
         },
       },
       { status: 400 },
@@ -31,7 +48,10 @@ export async function GET(
     );
   }
 
-  const events = await provider.getEvents(gameId, afterSequence);
+  const events = await provider.getEvents(gameId, {
+    afterSequence,
+    atSeconds,
+  });
 
   return Response.json(
     {
@@ -40,6 +60,7 @@ export async function GET(
         provider: provider.name,
         gameId,
         afterSequence,
+        atSeconds,
         generatedAt: new Date().toISOString(),
       },
     },

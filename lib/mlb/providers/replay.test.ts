@@ -40,7 +40,10 @@ describe("ReplayMlbProvider", () => {
 
   it("returns only events newer than the caller's sequence cursor", async () => {
     const provider = new ReplayMlbProvider();
-    const events = await provider.getEvents(liveGameId, 58);
+    const events = await provider.getEvents(liveGameId, {
+      afterSequence: 58,
+      atSeconds: 45,
+    });
 
     expect(events.map((event) => event.sequence)).toEqual([59, 60]);
   });
@@ -62,5 +65,16 @@ describe("ReplayMlbProvider", () => {
     await expect(provider.listGames({ date: "2026-07-23" })).resolves.toEqual([]);
     await expect(provider.getGame("missing-game")).resolves.toBeNull();
     await expect(provider.getEvents("missing-game")).resolves.toEqual([]);
+  });
+
+  it("does not reveal replay events before their frame is visible", async () => {
+    const provider = new ReplayMlbProvider();
+
+    await expect(
+      provider.getEvents(liveGameId, { afterSequence: 1, atSeconds: 14 }),
+    ).resolves.toEqual([]);
+    await expect(
+      provider.getEvents(liveGameId, { afterSequence: 1, atSeconds: 15 }),
+    ).resolves.toMatchObject([{ sequence: 58 }]);
   });
 });

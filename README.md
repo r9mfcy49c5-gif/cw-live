@@ -23,6 +23,10 @@ The default `MLB_PROVIDER=replay` source is deterministic and needs no external
 account. Copy `.env.example` to `.env.local` when you are ready to add local
 configuration.
 
+Open [`/rooms/mlb-demo`](http://localhost:3000/rooms/mlb-demo) to run the
+interactive 45-second game-room replay with score, count, bases, matchup, and
+incremental play events.
+
 ## MLB data contract
 
 The UI consumes only CW Live models from `lib/mlb/types.ts`. Provider adapters
@@ -33,10 +37,11 @@ Available replay endpoints:
 
 - `GET /api/mlb/games?date=2026-07-22`
 - `GET /api/mlb/games/:gameId?at=15`
-- `GET /api/mlb/games/:gameId/events?after=58`
+- `GET /api/mlb/games/:gameId/events?after=58&at=45`
 
 The `at` query selects a deterministic replay frame in seconds. The `after`
-query returns events after a known sequence number, ready for incremental polling.
+query returns events after a known sequence number and `at` prevents future replay
+events from appearing early.
 
 Run the provider and route contract tests with:
 

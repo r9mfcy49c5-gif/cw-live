@@ -34,7 +34,7 @@ describe("MLB route handlers", () => {
     const gameBody = await gameResponse.json();
     const eventResponse = await getEvents(
       new NextRequest(
-        `http://cw.local/api/mlb/games/${liveGameId}/events?after=58`,
+        `http://cw.local/api/mlb/games/${liveGameId}/events?after=58&at=45`,
       ),
       { params: Promise.resolve({ gameId: liveGameId }) },
     );

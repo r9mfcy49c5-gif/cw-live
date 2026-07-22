@@ -1,7 +1,17 @@
 import { getMlbProvider } from "@/lib/mlb/providers";
 import type { LiveGameState } from "@/lib/mlb/types";
 
-const liveNowWithoutBaseball = [
+interface LiveCard {
+  sport: string;
+  event: string;
+  score: string;
+  time: string;
+  status: string;
+  accent: string;
+  href?: string;
+}
+
+const liveNowWithoutBaseball: LiveCard[] = [
   { sport: "FIFA World Cup", event: "Portugal vs Spain", score: "1 - 0", time: "32'", status: "LIVE", accent: "global" },
   { sport: "NBA", event: "Lakers vs Heat", score: "78 - 74", time: "3rd QTR", status: "LIVE", accent: "orange" },
   { sport: "Barrel Racing", event: "Sammy’s Oklahoma Run", score: "4 Runs Left", time: "Cowgirl Event", status: "LIVE", accent: "western" },
@@ -14,7 +24,7 @@ function inningLabel(state: LiveGameState) {
   return `${situation.half === "top" ? "Top" : "Bottom"} ${situation.inning}`;
 }
 
-function toBaseballCard(state: LiveGameState) {
+function toBaseballCard(state: LiveGameState): LiveCard {
   return {
     sport: "MLB",
     event: `${state.game.awayTeam.abbreviation} vs ${state.game.homeTeam.abbreviation}`,
@@ -22,6 +32,7 @@ function toBaseballCard(state: LiveGameState) {
     time: inningLabel(state),
     status: state.game.state === "live" ? "LIVE" : state.game.stateLabel.toUpperCase(),
     accent: "blue",
+    href: "/rooms/mlb-demo",
   };
 }
 
@@ -117,7 +128,11 @@ export default async function Home() {
               <h3>{item.event}</h3>
               <strong>{item.score}</strong>
               <p>{item.time}</p>
-              <button>Open Event</button>
+              {item.href ? (
+                <a className="eventButton" href={item.href}>Open Event</a>
+              ) : (
+                <button>Open Event</button>
+              )}
             </article>
           ))}
         </section>

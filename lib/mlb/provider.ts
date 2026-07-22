@@ -9,6 +9,10 @@ export interface GetGameOptions {
   atSeconds?: number;
 }
 
+export interface GetEventsOptions extends GetGameOptions {
+  afterSequence?: number;
+}
+
 export interface MlbProvider {
   readonly name: string;
   listGames(options: ListGamesOptions): Promise<GameSummary[]>;
@@ -16,7 +20,7 @@ export interface MlbProvider {
     gameId: string,
     options?: GetGameOptions,
   ): Promise<LiveGameState | null>;
-  getEvents(gameId: string, afterSequence?: number): Promise<GameEvent[]>;
+  getEvents(gameId: string, options?: GetEventsOptions): Promise<GameEvent[]>;
 }
 
 export interface ReplayFrame {

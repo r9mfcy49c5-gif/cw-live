@@ -1,10 +1,29 @@
-const liveNow = [
+import { getMlbProvider } from "@/lib/mlb/providers";
+import type { LiveGameState } from "@/lib/mlb/types";
+
+const liveNowWithoutBaseball = [
   { sport: "FIFA World Cup", event: "Portugal vs Spain", score: "1 - 0", time: "32'", status: "LIVE", accent: "global" },
-  { sport: "MLB", event: "Yankees vs Red Sox", score: "6 - 5", time: "Top 8th", status: "LIVE", accent: "blue" },
   { sport: "NBA", event: "Lakers vs Heat", score: "78 - 74", time: "3rd QTR", status: "LIVE", accent: "orange" },
   { sport: "Barrel Racing", event: "Sammy’s Oklahoma Run", score: "4 Runs Left", time: "Cowgirl Event", status: "LIVE", accent: "western" },
   { sport: "Formula 1", event: "Austrian GP", score: "Lap 42/71", time: "Live Timing", status: "LIVE", accent: "red" },
 ];
+
+function inningLabel(state: LiveGameState) {
+  const situation = state.situation;
+  if (!situation) return state.game.stateLabel;
+  return `${situation.half === "top" ? "Top" : "Bottom"} ${situation.inning}`;
+}
+
+function toBaseballCard(state: LiveGameState) {
+  return {
+    sport: "MLB",
+    event: `${state.game.awayTeam.abbreviation} vs ${state.game.homeTeam.abbreviation}`,
+    score: `${state.score.away} - ${state.score.home}`,
+    time: inningLabel(state),
+    status: state.game.state === "live" ? "LIVE" : state.game.stateLabel.toUpperCase(),
+    accent: "blue",
+  };
+}
 
 const upcoming = [
   ["Tonight", "PBR Unleash The Beast", "Nashville, TN"],
@@ -21,7 +40,17 @@ const experiences = [
   ["Fantasy Golf Weekend", "8 members", "LIVE"],
 ];
 
-export default function Home() {
+export default async function Home() {
+  const baseballState = await getMlbProvider().getGame(
+    "cw-mlb-20260722-bos-nyy",
+    { atSeconds: 0 },
+  );
+  const liveNow = [
+    liveNowWithoutBaseball[0],
+    ...(baseballState ? [toBaseballCard(baseballState)] : []),
+    ...liveNowWithoutBaseball.slice(1),
+  ];
+
   return (
     <main className="app">
       <aside className="sidebar">

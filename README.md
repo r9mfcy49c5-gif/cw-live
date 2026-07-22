@@ -1,4 +1,7 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CW Live
+
+CW Live is a private, live sports experience platform. The first playable vertical
+slice uses MLB replay data behind a provider-neutral server contract.
 
 ## Getting Started
 
@@ -16,7 +19,30 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The default `MLB_PROVIDER=replay` source is deterministic and needs no external
+account. Copy `.env.example` to `.env.local` when you are ready to add local
+configuration.
+
+## MLB data contract
+
+The UI consumes only CW Live models from `lib/mlb/types.ts`. Provider adapters
+implement `MlbProvider` from `lib/mlb/provider.ts`; vendor-specific fields and
+credentials stay on the server.
+
+Available replay endpoints:
+
+- `GET /api/mlb/games?date=2026-07-22`
+- `GET /api/mlb/games/:gameId?at=15`
+- `GET /api/mlb/games/:gameId/events?after=58`
+
+The `at` query selects a deterministic replay frame in seconds. The `after`
+query returns events after a known sequence number, ready for incremental polling.
+
+Run the provider and route contract tests with:
+
+```bash
+npm test
+```
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 

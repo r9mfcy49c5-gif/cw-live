@@ -2,6 +2,7 @@
 html,body{margin:0;min-height:100%;background:#02040a;color:#f8fafc;font-family:Arial,Helvetica,sans-serif}
 button,input{font:inherit}
 button{cursor:pointer}
+a{color:inherit}
 
 .app{
   min-height:100vh;
@@ -58,6 +59,7 @@ nav .active{
 }
 
 .create,
+.primaryAction,
 .hero button,
 .aiCard button,
 .eventCard button,
@@ -72,6 +74,13 @@ nav .active{
 }
 
 .create{width:100%}
+.create,
+.primaryAction{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+}
 
 .main{
   padding:24px 28px 40px;
@@ -96,6 +105,7 @@ nav .active{
 
 .user{text-align:right}
 .user span{display:block;color:#f5c84b;font-size:12px}
+.user a{text-decoration:none}
 
 .hero{
   margin:28px 0;

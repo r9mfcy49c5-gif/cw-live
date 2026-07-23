@@ -50,6 +50,30 @@ describe("MlbGameRoom", () => {
     expect(screen.getByRole("button", { name: "Share room" })).toBeDefined();
   });
 
+  it("renders persistent room identity, membership, and host controls", () => {
+    render(
+      <MlbGameRoom
+        gameId={gameId}
+        providerName="replay"
+        initialState={initialState}
+        initialEvents={initialEvents}
+        autoRefresh={false}
+        experience={{
+          roomName: "Friday Night Baseball",
+          memberNames: ["Corby", "Uncle Mike"],
+          settingsPath: "/experiences/room-1/settings",
+        }}
+      />,
+    );
+
+    expect(screen.getByText("Friday Night Baseball")).toBeDefined();
+    expect(screen.getByText("2 members")).toBeDefined();
+    expect(screen.getByText("Corby · Uncle Mike")).toBeDefined();
+    expect(screen.getByRole("link", { name: "Manage room" }).getAttribute("href")).toBe(
+      "/experiences/room-1/settings",
+    );
+  });
+
   it("loads the next replay frame and event, then restarts cleanly", async () => {
     vi.useFakeTimers();
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {

@@ -5,6 +5,10 @@ slice uses MLB replay data behind a provider-neutral server contract.
 
 ## Getting Started
 
+CW Live requires Node.js 24 or newer. The hosted-room MVP uses Node's built-in
+SQLite module, so no database package or external account is required for local
+development.
+
 First, run the development server:
 
 ```bash
@@ -34,6 +38,25 @@ Live-provider rooms poll the server adapter automatically. Scheduled, delayed,
 stale, final, loading, and error states each remain understandable on desktop
 and mobile, while replay rooms include deterministic playback controls for
 end-to-end demos.
+
+## Hosted rooms and invites
+
+Visit [`/sign-in`](http://localhost:3000/sign-in) to create a host account, then
+use [`/experiences/new`](http://localhost:3000/experiences/new) to select an MLB
+game and create a persistent private room. Hosts can rename the room, close or
+open guest access, generate links that expire after 1–168 hours, and remove
+guest members. Guests only provide a display name; they do not need an account.
+
+Passwords are derived with scrypt and random salts. Host sessions, guest
+sessions, and invite tokens are random; only their SHA-256 digests are stored.
+Session cookies are HTTP-only and SameSite, and every room-setting mutation
+rechecks authenticated host ownership on the server.
+
+Local data defaults to `data/cw-live.sqlite`, which is ignored by Git. Override
+it with `CW_LIVE_DATABASE_PATH` when running on a persistent mounted volume.
+This file-backed adapter is intended for local or self-hosted MVP deployments;
+the production launch milestone should replace it with hosted durable storage
+before deploying to an ephemeral serverless filesystem.
 
 ## MLB data contract
 

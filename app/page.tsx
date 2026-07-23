@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { getCurrentHost } from "@/lib/cw/server";
 import { getMlbProvider } from "@/lib/mlb/providers";
 import type { LiveGameState } from "@/lib/mlb/types";
 
@@ -52,6 +54,7 @@ const experiences = [
 ];
 
 export default async function Home() {
+  const host = await getCurrentHost();
   const baseballState = await getMlbProvider().getGame(
     "cw-mlb-20260722-bos-nyy",
     { atSeconds: 0 },
@@ -71,25 +74,26 @@ export default async function Home() {
         </div>
 
         <nav>
-          <a className="active">Home</a>
-          <a>Live Now</a>
-          <a>Upcoming</a>
-          <a>My Experiences</a>
-          <a>Invite Friends</a>
-          <a>AI Host</a>
-          <a>Leaderboard</a>
-          <a>Settings</a>
+          <Link className="active" href="/">Home</Link>
+          <Link href="/rooms/mlb/cw-mlb-20260722-bos-nyy">Live Now</Link>
+          <Link href={host ? "/experiences" : "/sign-in?next=/experiences"}>My Experiences</Link>
+          <Link href={host ? "/experiences/new" : "/sign-in?next=/experiences/new"}>Create MLB Room</Link>
         </nav>
 
-        <button className="create">＋ Create Experience</button>
+        <Link className="create" href={host ? "/experiences/new" : "/sign-in?next=/experiences/new"}>
+          ＋ Create Experience
+        </Link>
       </aside>
 
       <section className="main">
         <header className="topbar">
           <input placeholder="Search sports, events, riders, teams, players..." />
           <div className="user">
-            <b>Corbin</b>
-            <span>Host</span>
+            {host ? (
+              <Link href="/experiences"><b>{host.name}</b><span>Host</span></Link>
+            ) : (
+              <Link href="/sign-in"><b>Sign in</b><span>Host access</span></Link>
+            )}
           </div>
         </header>
 
@@ -102,8 +106,8 @@ export default async function Home() {
               chat live, and let AI run the big moments.
             </p>
             <div className="actions">
-              <button>Create Experience</button>
-              <button className="secondary">Explore Live</button>
+              <Link className="primaryAction" href={host ? "/experiences/new" : "/sign-in?next=/experiences/new"}>Create Experience</Link>
+              <Link className="secondary primaryAction" href="/rooms/mlb/cw-mlb-20260722-bos-nyy">Explore Live</Link>
             </div>
           </div>
 

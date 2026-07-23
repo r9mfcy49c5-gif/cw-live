@@ -64,6 +64,7 @@
   color: #e7edf5;
   background: #111d2a;
   font-weight: 850;
+  text-decoration: none;
 }
 
 .shareButton:hover,
@@ -92,6 +93,35 @@
   border: 1px solid rgba(245, 200, 75, 0.3);
   border-radius: 14px;
   background: rgba(70, 50, 7, 0.35);
+}
+
+.memberBar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 18px;
+  border: 1px solid #203246;
+  border-radius: 14px;
+  color: #b9c5d2;
+  background: rgba(8, 18, 29, 0.78);
+}
+
+.memberBar div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.memberBar strong {
+  color: #f5c84b;
+  font-size: 12px;
+}
+
+.memberBar span {
+  color: #8495a8;
+  font-size: 12px;
 }
 
 .sourceBanner > span {
@@ -629,6 +659,12 @@
   .sourceBanner {
     align-items: flex-start;
     flex-wrap: wrap;
+  }
+
+  .memberBar,
+  .memberBar div {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .sourceBanner small {

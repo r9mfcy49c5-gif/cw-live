@@ -33,6 +33,11 @@ export interface MlbGameRoomProps {
   autoRefresh?: boolean;
   replayTickMs?: number;
   livePollMs?: number;
+  experience?: {
+    roomName: string;
+    memberNames: string[];
+    settingsPath?: string;
+  };
 }
 
 const statePresentation: Record<
@@ -154,6 +159,7 @@ export function MlbGameRoom({
   autoRefresh = true,
   replayTickMs = REPLAY_TICK_MS,
   livePollMs = LIVE_POLL_MS,
+  experience,
 }: MlbGameRoomProps) {
   const isReplayProvider = providerName === "replay";
   const replayMode = isReplayProvider && initialState.game.state === "live";
@@ -267,14 +273,18 @@ export function MlbGameRoom({
           <b>CW</b><span>LIVE</span>
         </Link>
         <div className={styles.roomIdentity}>
-          <span>MLB GAME ROOM</span>
+          <span>{experience?.roomName ?? "MLB GAME ROOM"}</span>
           <strong>
             {gameState.game.awayTeam.abbreviation} at {gameState.game.homeTeam.abbreviation}
           </strong>
         </div>
-        <button className={styles.shareButton} type="button" onClick={copyRoomLink}>
-          {copied ? "Link copied" : "Share room"}
-        </button>
+        {experience?.settingsPath ? (
+          <Link className={styles.shareButton} href={experience.settingsPath}>Manage room</Link>
+        ) : (
+          <button className={styles.shareButton} type="button" onClick={copyRoomLink}>
+            {copied ? "Link copied" : "Share room"}
+          </button>
+        )}
       </header>
 
       <section className={styles.stage}>
@@ -287,6 +297,16 @@ export function MlbGameRoom({
           </p>
           <small>{updatedTime(gameState.updatedAt)}</small>
         </div>
+
+        {experience && (
+          <div className={styles.memberBar}>
+            <div>
+              <strong>{experience.memberNames.length} {experience.memberNames.length === 1 ? "member" : "members"}</strong>
+              <span>{experience.memberNames.join(" · ")}</span>
+            </div>
+            <span>Private experience</span>
+          </div>
+        )}
 
         <section className={styles.scoreboard} aria-live="polite">
           <div className={styles.gameStatus}>

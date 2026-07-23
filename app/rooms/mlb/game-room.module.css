@@ -52,9 +52,26 @@
   letter-spacing: 0.18em;
 }
 
-.viewerCount {
-  color: #9ee7b1;
-  font-size: 13px;
+.shareButton,
+.controls button,
+.liveControls button,
+.error button,
+.errorShell button {
+  min-height: 42px;
+  padding: 0 17px;
+  border: 1px solid #31465d;
+  border-radius: 12px;
+  color: #e7edf5;
+  background: #111d2a;
+  font-weight: 850;
+}
+
+.shareButton:hover,
+.controls button:hover,
+.liveControls button:hover,
+.error button:hover,
+.errorShell button:hover {
+  border-color: #f5c84b;
 }
 
 .stage {
@@ -66,7 +83,7 @@
   gap: 24px;
 }
 
-.demoBanner {
+.sourceBanner {
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
@@ -77,7 +94,7 @@
   background: rgba(70, 50, 7, 0.35);
 }
 
-.demoBanner span {
+.sourceBanner > span {
   padding: 5px 8px;
   border-radius: 7px;
   color: #161004;
@@ -88,10 +105,16 @@
   white-space: nowrap;
 }
 
-.demoBanner p {
+.sourceBanner p {
   margin: 0;
   color: #d4d8df;
   font-size: 13px;
+}
+
+.sourceBanner small {
+  margin-left: auto;
+  color: #9aa8b8;
+  white-space: nowrap;
 }
 
 .scoreboard,
@@ -117,14 +140,33 @@
   color: #8190a3;
 }
 
-.livePulse {
+.statusBadge {
   padding: 6px 9px;
   border-radius: 7px;
-  color: white;
-  background: #e32842;
   font-size: 11px;
   font-weight: 1000;
+  letter-spacing: 0.05em;
+}
+
+.statusBadge.live {
+  color: white;
+  background: #e32842;
   box-shadow: 0 0 24px rgba(227, 40, 66, 0.45);
+}
+
+.statusBadge.quiet {
+  color: #d8e2ee;
+  background: #233245;
+}
+
+.statusBadge.warning {
+  color: #140d02;
+  background: #f59e0b;
+}
+
+.statusBadge.stale {
+  color: #241a02;
+  background: #f5c84b;
 }
 
 .scoreLine {
@@ -166,6 +208,38 @@
 .scoreDivider {
   color: #536174;
   font-size: 42px;
+}
+
+.stateMessage {
+  margin: -12px 0 22px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 18px;
+  border: 1px solid #273a50;
+  border-radius: 16px;
+  background: rgba(14, 25, 38, 0.8);
+}
+
+.stateMessage strong {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.stateMessage p {
+  margin: 0;
+  color: #b8c4d1;
+  line-height: 1.45;
+}
+
+.stateMessage.warning {
+  border-color: rgba(245, 158, 11, 0.48);
+  background: rgba(79, 50, 7, 0.34);
+}
+
+.stateMessage.stale {
+  border-color: rgba(245, 200, 75, 0.45);
 }
 
 .situationGrid {
@@ -281,22 +355,19 @@
   gap: 10px;
 }
 
-.controls button {
-  min-height: 44px;
-  padding: 0 18px;
-  border: 0;
-  border-radius: 12px;
+.controls button:first-child {
   color: #080b10;
+  border-color: #f5c84b;
   background: #f5c84b;
-  font-weight: 900;
 }
 
-.controls button:disabled {
+.controls button:disabled,
+.liveControls button:disabled {
   cursor: not-allowed;
   opacity: 0.45;
 }
 
-.controls .secondaryButton {
+.secondaryButton {
   color: #d9e2ed;
   border: 1px solid #31465d;
   background: #111d2a;
@@ -329,9 +400,63 @@
   transition: width 300ms ease;
 }
 
+.liveControls {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.connected,
+.paused {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #95dba8;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.connected::before,
+.paused::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3ddc69;
+  box-shadow: 0 0 12px rgba(61, 220, 105, 0.7);
+}
+
+.paused {
+  color: #9ba9b9;
+}
+
+.paused::before {
+  background: #68788b;
+  box-shadow: none;
+}
+
 .error {
-  margin: 18px 0 0;
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 49, 88, 0.45);
+  border-radius: 16px;
+  background: rgba(100, 16, 33, 0.23);
+}
+
+.error strong {
   color: #ff9dad;
+}
+
+.error p {
+  margin: 4px 0 0;
+  color: #c7b8bf;
+  font-size: 13px;
 }
 
 .timeline {
@@ -399,6 +524,87 @@
   color: #f5d477;
 }
 
+.emptyTimeline {
+  min-height: 280px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  color: #718399;
+}
+
+.emptyTimeline span {
+  color: #f5c84b;
+  font-size: 30px;
+}
+
+.shell,
+.errorShell {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  padding: 28px;
+  color: #f8fafc;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0, rgba(19, 83, 133, 0.42), transparent 32rem),
+    #03070c;
+}
+
+.shellCard,
+.errorShellCard {
+  width: min(520px, 100%);
+  padding: 38px;
+  border: 1px solid #203246;
+  border-radius: 26px;
+  background: #0a111a;
+  box-shadow: 0 36px 100px rgba(0, 0, 0, 0.42);
+}
+
+.shellCard span,
+.errorShellCard span {
+  color: #f5c84b;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+
+.shellCard h1,
+.errorShellCard h1 {
+  margin: 10px 0;
+  font-size: clamp(34px, 7vw, 56px);
+  letter-spacing: -0.05em;
+}
+
+.shellCard p,
+.errorShellCard p {
+  color: #9eacbc;
+  line-height: 1.55;
+}
+
+.loadingBar {
+  height: 7px;
+  margin-top: 24px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #1c2b3b;
+}
+
+.loadingBar::after {
+  content: "";
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f5c84b, #ff3158);
+  animation: loading 1s ease-in-out infinite alternate;
+}
+
+@keyframes loading {
+  from { transform: translateX(-20%); }
+  to { transform: translateX(170%); }
+}
+
 @media (max-width: 980px) {
   .stage {
     grid-template-columns: 1fr;
@@ -412,15 +618,32 @@
 @media (max-width: 680px) {
   .header {
     grid-template-columns: auto 1fr;
+    gap: 16px;
   }
 
-  .viewerCount {
-    display: none;
+  .shareButton {
+    grid-column: 1 / -1;
+    width: 100%;
   }
 
-  .demoBanner,
-  .scoreLine {
-    align-items: stretch;
+  .sourceBanner {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .sourceBanner small {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .gameStatus {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .gameStatus small {
+    width: 100%;
+    margin-left: 0;
   }
 
   .scoreLine {
@@ -437,27 +660,36 @@
     text-align: left;
   }
 
-  .scoreLine .team:nth-of-type(1) {
+  .scoreLine > .team:first-child {
     grid-column: 1;
     grid-row: 1;
   }
 
-  .scoreLine .score:nth-of-type(1) {
+  .scoreLine > .score:nth-child(2) {
     grid-column: 2;
     grid-row: 1;
   }
 
-  .scoreLine .score:nth-of-type(2) {
+  .scoreLine > .homeTeam {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .scoreLine > .score:nth-child(4) {
     grid-column: 2;
     grid-row: 2;
   }
 
+  .stateMessage,
   .situationGrid {
-    grid-template-columns: 1fr 110px;
+    grid-template-columns: 1fr;
+  }
+
+  .bases {
+    margin-block: 8px;
   }
 
   .counts {
-    grid-column: 1 / -1;
     justify-content: stretch;
   }
 
@@ -472,5 +704,20 @@
   .progressBlock {
     grid-column: 1 / -1;
     margin: 10px 0 0;
+  }
+
+  .error,
+  .liveControls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loadingBar::after,
+  .progressTrack span,
+  .base {
+    animation: none;
+    transition: none;
   }
 }
